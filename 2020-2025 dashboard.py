@@ -84,12 +84,12 @@ summary = (
         "fuel_index":"mean",
         "real_estate_index":"mean",
         "gold_24k_price":"mean",
+        "gold_22k_price":"mean",
         "silver_hallmark_price":"mean",
         "inflation_rate":"mean"
     })
     .reset_index()
 )
-
 
 st.subheader("🏠 Real Estate Trend")
 
@@ -159,20 +159,25 @@ fig.update_layout(
 st.plotly_chart(fig,use_container_width=True)
 
 
-st.subheader("🥇 Gold Price Trend")
+st.subheader("🥇 Gold Price Comparison (22K vs 24K)")
 
-fig = px.area(
+fig = px.line(
     summary,
     x="year",
-    y="gold_24k_price"
+    y=["gold_22k_price", "gold_24k_price"],
+    markers=True
 )
 
 fig.update_layout(
     xaxis_title="Year",
-    yaxis_title="Gold Price (₹)"
+    yaxis_title="Gold Price (₹ per gram)",
+    legend_title="Gold Type"
 )
 
-st.plotly_chart(fig,use_container_width=True)
+st.plotly_chart(
+    fig,
+    use_container_width=True
+)
 
 
 st.subheader("🥈 Silver Price Trend")
