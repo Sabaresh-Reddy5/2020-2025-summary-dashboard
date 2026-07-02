@@ -3,27 +3,21 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 
-# ----------------------------------
-# PAGE CONFIG
-# ----------------------------------
+
 st.set_page_config(
     page_title="Industry Inflation Dashboard",
     page_icon="📈",
     layout="wide"
 )
 
-# ----------------------------------
-# LOAD DATA
-# ----------------------------------
+
 @st.cache_data
 def load_data():
     return pd.read_csv("industry_dataset_2020_2025_modified.csv")
 
 df = load_data()
 
-# ----------------------------------
-# SIDEBAR
-# ----------------------------------
+
 st.sidebar.title("Filters")
 
 states = ["All"] + sorted(df["state"].unique().tolist())
@@ -39,9 +33,7 @@ selected_year = st.sidebar.selectbox(
     years
 )
 
-# ----------------------------------
-# APPLY FILTERS
-# ----------------------------------
+
 filtered = df.copy()
 
 if selected_state != "All":
@@ -54,15 +46,11 @@ if selected_year != "All":
         filtered["year"] == selected_year
     ]
 
-# ----------------------------------
-# TITLE
-# ----------------------------------
+
 st.title("📊 Industry Inflation Analysis Dashboard (2020-2025)")
 st.markdown("---")
 
-# ----------------------------------
-# KPI CARDS
-# ----------------------------------
+
 col1,col2,col3,col4 = st.columns(4)
 
 col1.metric(
@@ -87,9 +75,7 @@ col4.metric(
 
 st.markdown("---")
 
-# ----------------------------------
-# YEARLY SUMMARY
-# ----------------------------------
+
 summary = (
     filtered.groupby("year")
     .agg({
@@ -104,9 +90,7 @@ summary = (
     .reset_index()
 )
 
-# ----------------------------------
-# REAL ESTATE
-# ----------------------------------
+
 st.subheader("🏠 Real Estate Trend")
 
 fig = px.area(
@@ -124,9 +108,7 @@ fig.update_layout(
 
 st.plotly_chart(fig,use_container_width=True)
 
-# ----------------------------------
-# MEDICAL
-# ----------------------------------
+
 st.subheader("🏥 Medical Industry Trend")
 
 fig = px.line(
@@ -143,9 +125,7 @@ fig.update_layout(
 
 st.plotly_chart(fig,use_container_width=True)
 
-# ----------------------------------
-# FOOD
-# ----------------------------------
+
 st.subheader("🍔 Food Industry Trend")
 
 fig = px.bar(
@@ -161,9 +141,7 @@ fig.update_layout(
 
 st.plotly_chart(fig,use_container_width=True)
 
-# ----------------------------------
-# FUEL
-# ----------------------------------
+
 st.subheader("⛽ Fuel Trend")
 
 fig = px.line(
@@ -180,9 +158,7 @@ fig.update_layout(
 
 st.plotly_chart(fig,use_container_width=True)
 
-# ----------------------------------
-# GOLD
-# ----------------------------------
+
 st.subheader("🥇 Gold Price Trend")
 
 fig = px.area(
@@ -198,9 +174,7 @@ fig.update_layout(
 
 st.plotly_chart(fig,use_container_width=True)
 
-# ----------------------------------
-# SILVER
-# ----------------------------------
+
 st.subheader("🥈 Silver Price Trend")
 
 fig = px.line(
@@ -217,9 +191,8 @@ fig.update_layout(
 
 st.plotly_chart(fig,use_container_width=True)
 
-# ----------------------------------
-# STATE COMPARISON
-# ----------------------------------
+
+
 st.subheader("🏛 State Comparison")
 
 state_summary = (
@@ -244,9 +217,7 @@ fig.update_layout(
 
 st.plotly_chart(fig,use_container_width=True)
 
-# ----------------------------------
-# HEATMAP
-# ----------------------------------
+
 st.subheader("🔥 Correlation Heatmap")
 
 corr = filtered[
@@ -272,9 +243,7 @@ st.plotly_chart(
     use_container_width=True
 )
 
-# ----------------------------------
-# SCATTER
-# ----------------------------------
+
 st.subheader("📍 Inflation vs GDP")
 
 fig = px.scatter(
@@ -296,9 +265,7 @@ st.plotly_chart(
     use_container_width=True
 )
 
-# ----------------------------------
-# RADAR CHART
-# ----------------------------------
+
 st.subheader("🎯 Industry Radar Analysis")
 
 latest = (
@@ -348,9 +315,7 @@ st.plotly_chart(
     use_container_width=True
 )
 
-# ----------------------------------
-# PIE CHART
-# ----------------------------------
+
 st.subheader("📦 Industry Share")
 
 pie_df = pd.DataFrame({
@@ -380,9 +345,7 @@ st.plotly_chart(
     use_container_width=True
 )
 
-# ----------------------------------
-# DATA TABLE
-# ----------------------------------
+
 st.subheader("📋 Filtered Dataset")
 
 st.dataframe(
