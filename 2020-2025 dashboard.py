@@ -17,9 +17,7 @@ st.set_page_config(
 # ----------------------------------
 @st.cache_data
 def load_data():
-    return pd.read_csv(
-        r"C:\Users\User\Desktop\Project\industry_dataset_2020_2025_modified.csv"
-    )
+    return pd.read_csv("industry_dataset_2020_2025_modified.csv")
 
 df = load_data()
 
